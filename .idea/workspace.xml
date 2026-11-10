@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="55b8bfb3-0f3a-4c7f-91de-24e87d0bf5a5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/CLIENT_MEETINGS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/BACKLOG.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/PRD.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/TESTING.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    <list default="true" id="55b8bfb3-0f3a-4c7f-91de-24e87d0bf5a5" name="Changes" comment="Individual cafe application first commit">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CHANGELOG.md" beforeDir="false" afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CLIENT_MEETINGS.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLIENT_MEETINGS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/PRD.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/PRD.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,5 +69,9 @@
       <updated>1793274204698</updated>
     </task>
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Individual cafe application first commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Individual cafe application first commit" />
   </component>
 </project>
