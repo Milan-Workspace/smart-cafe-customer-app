@@ -1,0 +1,32 @@
+# ===== Project & IDE Files =====
+*.iml
+.gradle
+.idea/
+.DS_Store
+
+# ===== Local & Sensitive Config =====
+local.properties
+/google-services.json
+/gradle.properties
+.secrets
+*.env
+
+# ===== Build & Output Directories =====
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# ===== Android Studio Generated =====
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# ===== Logs & Temporary Files =====
+*.log
+*.bak
+*.tmp
