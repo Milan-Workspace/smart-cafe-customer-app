@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="55b8bfb3-0f3a-4c7f-91de-24e87d0bf5a5" name="Changes" comment="Individual cafe application first commit">
+    <list default="true" id="55b8bfb3-0f3a-4c7f-91de-24e87d0bf5a5" name="Changes" comment="Added template in client meetings and changelog files">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CHANGELOG.md" beforeDir="false" afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CLIENT_MEETINGS.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLIENT_MEETINGS.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/PRD.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/PRD.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,6 +69,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Individual cafe application first commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="Individual cafe application first commit" />
+    <MESSAGE value="Added template in client meetings and changelog files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added template in client meetings and changelog files" />
   </component>
 </project>
