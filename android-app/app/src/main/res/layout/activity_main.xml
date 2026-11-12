@@ -52,18 +52,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView" />
 
-    <Button
-        android:id="@+id/goToRegisterButton"
-        android:layout_width="159dp"
-        android:layout_height="71dp"
-        android:layout_marginStart="124dp"
-        android:layout_marginTop="9dp"
-        android:layout_marginBottom="112dp"
-        android:text="Create an account"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/loginButton" />
-
     <TextView
         android:id="@+id/passwordLabel"
         android:layout_width="97dp"
@@ -96,7 +84,7 @@
         android:id="@+id/errorText"
         android:layout_width="179dp"
         android:layout_height="43dp"
-        android:layout_marginStart="116dp"
+        android:layout_marginStart="144dp"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="37dp"
         android:textColorLink="#E91E63"
@@ -108,12 +96,22 @@
         android:id="@+id/loginButton"
         android:layout_width="159dp"
         android:layout_height="71dp"
-        android:layout_marginStart="124dp"
+        android:layout_marginStart="156dp"
         android:layout_marginTop="37dp"
-        android:layout_marginBottom="192dp"
+        android:layout_marginBottom="9dp"
         android:text="Sign in"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/goToRegisterButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/errorText" />
+
+    <Button
+        android:id="@+id/goToRegisterButton"
+        android:layout_width="159dp"
+        android:layout_height="71dp"
+        android:layout_marginStart="156dp"
+        android:layout_marginTop="8dp"
+        android:text="Create an account"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/loginButton" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
