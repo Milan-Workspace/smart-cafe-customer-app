@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".WelcomeActivity">
+
+    <TextView
+        android:id="@+id/bulletPoint2"
+        android:layout_width="299dp"
+        android:layout_height="37dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="19dp"
+        android:text="Order ahead for collection"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bulletPoint1" />
+
+    <Button
+        android:id="@+id/welcomeSignInButton"
+        android:layout_width="156dp"
+        android:layout_height="83dp"
+        android:layout_marginTop="39dp"
+        android:layout_marginEnd="23dp"
+        android:text="Sign in"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/welcomeCreateAccountButton" />
+
+    <Button
+        android:id="@+id/welcomeMenuButton"
+        android:layout_width="156dp"
+        android:layout_height="83dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="39dp"
+        android:text="View menu"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/welcomeCreateAccountButton" />
+
+    <TextView
+        android:id="@+id/appWelcome"
+        android:layout_width="386dp"
+        android:layout_height="95dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="44dp"
+        android:text="Welcome to the Smart Café Ordering App"
+        android:textAlignment="center"
+        android:textSize="34sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appName" />
+
+    <TextView
+        android:id="@+id/appName"
+        android:layout_width="261dp"
+        android:layout_height="58dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="62dp"
+        android:text="☕ Smart Café"
+        android:textAlignment="center"
+        android:textSize="34sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/welcomeCreateAccountButton"
+        android:layout_width="366dp"
+        android:layout_height="84dp"
+        android:layout_marginTop="23dp"
+        android:layout_marginEnd="23dp"
+        android:text="Create account"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bulletPoint2" />
+
+    <TextView
+        android:id="@+id/bulletPoint1"
+        android:layout_width="341dp"
+        android:layout_height="35dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="25dp"
+        android:text="Browse food and drink menus"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appWelcome" />
+</androidx.constraintlayout.widget.ConstraintLayout>
