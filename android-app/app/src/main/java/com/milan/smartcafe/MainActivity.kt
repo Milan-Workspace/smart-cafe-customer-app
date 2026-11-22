@@ -47,5 +47,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
         }
+
+        binding.goToMenuButton.setOnClickListener {
+            val intent = Intent(this, MenuViewActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

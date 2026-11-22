@@ -59,13 +59,11 @@ class DatabaseHelper(private val context: Context):
         private const val COLUMN_FEEDBACK_DATE = "feedbackDate"
     }
     override fun onCreate(db: SQLiteDatabase?) {
-        val createTableQuery = ("CREATE TABLE $TABLE_USERS (" +
+        val createUsersTableQuery = ("CREATE TABLE $TABLE_USERS (" +
                 "$COLUMN_USER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "$COLUMN_FIREBASE_UID TEXT UNIQUE, " +
                 "$COLUMN_EMAIL TEXT, " +
                 "$COLUMN_DISPLAY_NAME TEXT)")
-        db?.execSQL(createTableQuery)
-
 
         val createMenuItemsTableQuery = ("CREATE TABLE $TABLE_MENU_ITEMS (" +
                 "$COLUMN_MENU_ITEM_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -74,14 +72,12 @@ class DatabaseHelper(private val context: Context):
                 "$COLUMN_ITEM_PRICE REAL, " +
                 "$COLUMN_ITEM_CATEGORY TEXT, " +
                 "$COLUMN_ITEM_AVAILABILITY INTEGER)")
-        db?.execSQL(createMenuItemsTableQuery)
 
         val createCartItemsTableQuery = ("CREATE TABLE $TABLE_CART_ITEMS (" +
                 "$COLUMN_CART_ITEM_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "$COLUMN_CART_USER_ID INTEGER, " +
                 "$COLUMN_CART_MENU_ITEM_ID INTEGER, " +
                 "$COLUMN_CART_QUANTITY INTEGER)")
-        db?.execSQL(createCartItemsTableQuery)
 
         val createOrdersTableQuery = ("CREATE TABLE $TABLE_ORDERS (" +
                 "$COLUMN_ORDER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -89,7 +85,6 @@ class DatabaseHelper(private val context: Context):
                 "$COLUMN_ORDER_DATE TEXT, " +
                 "$COLUMN_ORDER_STATUS TEXT, " +
                 "$COLUMN_ORDER_TOTAL_PRICE REAL)")
-        db?.execSQL(createOrdersTableQuery)
 
         val createOrderItemsTableQuery = ("CREATE TABLE $TABLE_ORDER_ITEMS (" +
                 "$COLUMN_ORDER_ITEM_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -97,7 +92,6 @@ class DatabaseHelper(private val context: Context):
                 "$COLUMN_ORDER_ITEM_MENU_ITEM_ID INTEGER, " +
                 "$COLUMN_ORDER_ITEM_QUANTITY INTEGER, " +
                 "$COLUMN_ORDER_ITEM_PRICE REAL)")
-        db?.execSQL(createOrderItemsTableQuery)
 
         val createFeedbackTableQuery = ("CREATE TABLE $TABLE_FEEDBACK (" +
                 "$COLUMN_FEEDBACK_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -106,6 +100,25 @@ class DatabaseHelper(private val context: Context):
                 "$COLUMN_FEEDBACK_RATING INTEGER, " +
                 "$COLUMN_FEEDBACK_COMMENT TEXT, " +
                 "$COLUMN_FEEDBACK_DATE TEXT)")
+
+        // Other table queries here...
+
+        // Users
+        db?.execSQL(createUsersTableQuery)
+
+        // Menu Items
+        db?.execSQL(createMenuItemsTableQuery)
+
+        // Cart
+        db?.execSQL(createCartItemsTableQuery)
+
+        // Orders
+        db?.execSQL(createOrdersTableQuery)
+
+        // Order Items
+        db?.execSQL(createOrderItemsTableQuery)
+
+        // Feedback
         db?.execSQL(createFeedbackTableQuery)
     }
 
@@ -130,7 +143,11 @@ class DatabaseHelper(private val context: Context):
         onCreate(db)
     }
 
-    fun insertUser(firebaseUid: String, email: String, displayName: String): Long {
+    fun insertUser(
+        firebaseUid: String,
+        email: String,
+        displayName: String
+    ): Long {
         val values = ContentValues().apply {
             put(COLUMN_FIREBASE_UID, firebaseUid)
             put(COLUMN_EMAIL, email)
@@ -141,14 +158,236 @@ class DatabaseHelper(private val context: Context):
         return db.insert(TABLE_USERS, null, values)
     }
 
-    fun readUser(email: String, displayName: String): Boolean {
-        val db = readableDatabase
-        val selection = "$COLUMN_EMAIL = ? AND $COLUMN_DISPLAY_NAME = ?"
-        val selectionArgs = arrayOf(email, displayName)
-        val cursor = db.query(TABLE_USERS, null, selection, selectionArgs, null, null, null)
+    fun insertMenuItem(name: String,
+                       description: String,
+                       price: Double,
+                       category: String,
+                       availability: Int
+    ): Long {
+        val values = ContentValues().apply {
+            put(COLUMN_ITEM_NAME, name)
+            put(COLUMN_ITEM_DESCRIPTION, description)
+            put(COLUMN_ITEM_PRICE, price)
+            put(COLUMN_ITEM_CATEGORY, category)
+            put(COLUMN_ITEM_AVAILABILITY, availability)
+        }
 
-        val userExists = cursor.count > 0
-        cursor.close()
-        return userExists
+        val db = writableDatabase
+        return db.insert(TABLE_MENU_ITEMS, null, values)
+    }
+
+    fun insertCartItem(
+        userId: Int,
+        menuItemId: Int,
+        quantity: Int
+    ): Long {
+        val values = ContentValues().apply {
+            put(COLUMN_CART_USER_ID, userId)
+            put(COLUMN_CART_MENU_ITEM_ID, menuItemId)
+            put(COLUMN_CART_QUANTITY, quantity)
+        }
+
+        val db = writableDatabase
+        return db.insert(TABLE_CART_ITEMS, null, values)
+    }
+
+    fun insertOrder(
+        userId: Int,
+        orderDate: String,
+        status: String,
+        totalPrice: Double
+    ): Long {
+        val values = ContentValues().apply {
+            put(COLUMN_ORDER_USER_ID, userId)
+            put(COLUMN_ORDER_DATE, orderDate)
+            put(COLUMN_ORDER_STATUS, status)
+            put(COLUMN_ORDER_TOTAL_PRICE, totalPrice)
+        }
+
+        val db = writableDatabase
+        return db.insert(TABLE_ORDERS, null, values)
+    }
+
+    fun insertOrderItem(
+        orderId: Int,
+        menuItemId: Int,
+        quantity: Int,
+        priceAtTimeOfOrder: Double
+    ): Long {
+        val values = ContentValues().apply {
+            put(COLUMN_ORDER_ITEM_ORDER_ID, orderId)
+            put(COLUMN_ORDER_ITEM_MENU_ITEM_ID, menuItemId)
+            put(COLUMN_ORDER_ITEM_QUANTITY, quantity)
+            put(COLUMN_ORDER_ITEM_PRICE, priceAtTimeOfOrder)
+        }
+
+        val db = writableDatabase
+        return db.insert(TABLE_ORDER_ITEMS, null, values)
+    }
+
+    fun insertFeedback(
+        userId: Int,
+        targetId: Int,
+        rating: Int,
+        comment: String,
+        feedbackDate: String
+    ): Long {
+        val values = ContentValues().apply {
+            put(COLUMN_FEEDBACK_USER_ID, userId)
+            put(COLUMN_FEEDBACK_TARGET_ID, targetId)
+            put(COLUMN_FEEDBACK_RATING, rating)
+            put(COLUMN_FEEDBACK_COMMENT, comment)
+            put(COLUMN_FEEDBACK_DATE, feedbackDate)
+        }
+
+        val db = writableDatabase
+        return db.insert(TABLE_FEEDBACK, null, values)
+    }
+
+    fun seedDatabase() {
+
+        // Users
+        insertUser(
+            "UID001",
+            "milan@test.com",
+            "Milan"
+        )
+
+        insertUser(
+            "UID002",
+            "alex@test.com",
+            "Alex"
+        )
+
+        // Menu Items
+        insertMenuItem(
+            "Latte",
+            "Espresso with steamed milk",
+            3.50,
+            "Coffee",
+            1
+        )
+
+        insertMenuItem(
+            "Americano",
+            "Double espresso with hot water",
+            2.90,
+            "Coffee",
+            1
+        )
+
+        insertMenuItem(
+            "Cappuccino",
+            "Espresso topped with milk foam",
+            3.40,
+            "Coffee",
+            1
+        )
+
+        insertMenuItem(
+            "English Breakfast Tea",
+            "Traditional black tea",
+            2.50,
+            "Tea",
+            1
+        )
+
+        insertMenuItem(
+            "Green Tea",
+            "Light and refreshing tea",
+            2.75,
+            "Tea",
+            1
+        )
+
+        insertMenuItem(
+            "Blueberry Muffin",
+            "Freshly baked blueberry muffin",
+            2.20,
+            "Pastries",
+            1
+        )
+
+        insertMenuItem(
+            "Chocolate Cake",
+            "Rich chocolate sponge cake",
+            3.00,
+            "Pastries",
+            1
+        )
+
+        // Cart Items
+        insertCartItem(
+            1,
+            1,
+            2
+        )
+
+        insertCartItem(
+            1,
+            6,
+            1
+        )
+
+        // Orders
+        insertOrder(
+            1,
+            "2026-11-18 12:30:00",
+            "Completed",
+            9.20
+        )
+
+        insertOrder(
+            2,
+            "2026-11-18 14:15:00",
+            "Preparing",
+            6.30
+        )
+
+        // Order Items
+        insertOrderItem(
+            1,
+            1,
+            2,
+            3.50
+        )
+
+        insertOrderItem(
+            1,
+            6,
+            1,
+            2.20
+        )
+
+        insertOrderItem(
+            2,
+            2,
+            1,
+            2.90
+        )
+
+        insertOrderItem(
+            2,
+            7,
+            1,
+            3.40
+        )
+
+        // Feedback
+        insertFeedback(
+            1,
+            1,
+            5,
+            "Excellent coffee and fast service.",
+            "2026-11-18 13:00:00"
+        )
+
+        insertFeedback(
+            2,
+            2,
+            4,
+            "Very tasty but slightly expensive.",
+            "2026-11-18 15:00:00"
+        )
     }
 }

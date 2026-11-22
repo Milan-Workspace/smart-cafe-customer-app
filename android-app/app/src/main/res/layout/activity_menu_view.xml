@@ -7,16 +7,55 @@
     android:layout_height="match_parent"
     tools:context=".MenuViewActivity">
 
+    <Button
+        android:id="@+id/menuPastriesButton"
+        android:layout_width="124dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="28dp"
+        android:text="Pastries"
+        android:textSize="20sp"
+        app:layout_constraintStart_toEndOf="@+id/menuTeaButton"
+        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
+
+    <Button
+        android:id="@+id/menuTeaButton"
+        android:layout_width="109dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="28dp"
+        android:text="Tea"
+        android:textSize="20sp"
+        app:layout_constraintStart_toEndOf="@+id/menuCoffeeButton"
+        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
+
     <TextView
-        android:id="@+id/textView3"
-        android:layout_width="141dp"
-        android:layout_height="30dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="16dp"
-        android:text="Our menu"
-        android:textAlignment="center"
-        android:textSize="24sp"
+        android:id="@+id/menuHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Our Menu"
+        android:textAlignment="textStart"
+        android:textSize="34sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <Button
+        android:id="@+id/menuCoffeeButton"
+        android:layout_width="124dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="7dp"
+        android:layout_marginTop="29dp"
+        android:text="Coffee"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/productList"
+        android:layout_width="411dp"
+        android:layout_height="393dp"
+        android:layout_marginBottom="155dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

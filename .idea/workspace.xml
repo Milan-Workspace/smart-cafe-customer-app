@@ -5,19 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="55b8bfb3-0f3a-4c7f-91de-24e87d0bf5a5" name="Changes" comment="Added template in client meetings and changelog files">
-      <change afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/DatabaseHelper.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/MenuViewActivity.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/WelcomeActivity.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_menu_view.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_welcome.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/android-app/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/.idea/deploymentTargetSelector.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/android-app/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/RegisterActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/RegisterActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/DatabaseHelper.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/DatabaseHelper.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/MenuViewActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/java/com/milan/smartcafe/MenuViewActivity.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_main.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_register.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_register.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android-app/gradle/gradle-daemon-jvm.properties" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/gradle/gradle-daemon-jvm.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/PRD.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/PRD.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_menu_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android-app/app/src/main/res/layout/activity_menu_view.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
