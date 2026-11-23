@@ -8,29 +8,62 @@
     tools:context=".MenuViewActivity">
 
     <Button
-        android:id="@+id/menuPastriesButton"
+        android:id="@+id/menuCoffeeButton"
         android:layout_width="124dp"
         android:layout_height="48dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="28dp"
-        android:text="Pastries"
+        android:layout_marginStart="7dp"
+        android:layout_marginTop="29dp"
+        android:text="Coffee"
         android:textSize="20sp"
-        app:layout_constraintStart_toEndOf="@+id/menuTeaButton"
-        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuViewHeader" />
 
     <Button
         android:id="@+id/menuTeaButton"
         android:layout_width="109dp"
         android:layout_height="48dp"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="106dp"
         android:text="Tea"
         android:textSize="20sp"
         app:layout_constraintStart_toEndOf="@+id/menuCoffeeButton"
-        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/menuBackToSignInButton"
+        android:layout_width="145dp"
+        android:layout_height="49dp"
+        android:layout_marginStart="39dp"
+        android:layout_marginTop="10dp"
+        android:text="Sign in"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuTeaButton" />
+
+    <Button
+        android:id="@+id/menuBackToRegisterButton"
+        android:layout_width="145dp"
+        android:layout_height="49dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="27dp"
+        android:text="Register"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuTeaButton" />
+
+    <Button
+        android:id="@+id/menuPastriesButton"
+        android:layout_width="124dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="106dp"
+        android:text="Pastries"
+        android:textSize="20sp"
+        app:layout_constraintStart_toEndOf="@+id/menuTeaButton"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/menuHeader"
+        android:id="@+id/menuViewHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
@@ -40,22 +73,11 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/menuCoffeeButton"
-        android:layout_width="124dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="7dp"
-        android:layout_marginTop="29dp"
-        android:text="Coffee"
-        android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/menuHeader" />
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/productList"
         android:layout_width="411dp"
         android:layout_height="393dp"
-        android:layout_marginBottom="155dp"
+        android:layout_marginBottom="96dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

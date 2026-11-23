@@ -1,5 +1,6 @@
 package com.milan.smartcafe
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -33,6 +34,16 @@ class MenuViewActivity : AppCompatActivity() {
                 "Coffee menu selected",
                 Toast.LENGTH_SHORT
             ).show()
+        }
+
+        binding.menuBackToSignInButton.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.menuBackToRegisterButton.setOnClickListener {
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
         }
     }
 }

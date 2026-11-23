@@ -9,16 +9,21 @@ import androidx.core.view.WindowInsetsCompat
 import android.util.Patterns
 import android.widget.Toast
 import com.milan.smartcafe.databinding.ActivityRegisterBinding
+import com.google.firebase.auth.FirebaseAuth
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
     private lateinit var databaseHelper: DatabaseHelper
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        databaseHelper = DatabaseHelper(this)
+        auth = FirebaseAuth.getInstance()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -52,7 +57,23 @@ class RegisterActivity : AppCompatActivity() {
                 else -> {
                     binding.errorText2.text = ""
 
-                    registerDatabase("", email, displayName)
+                    auth.createUserWithEmailAndPassword(
+                        email,
+                        password
+                    ).addOnCompleteListener(this) { task ->
+                        if (task.isSuccessful) {
+                            val firebaseUid = auth.currentUser?.uid ?: ""
+                            registerDatabase(
+                                firebaseUid,
+                                email,
+                                displayName
+                            )
+                        } else {
+                            binding.errorText2.text =
+                                task.exception?.message
+                                    ?: "Account registration failed"
+                        }
+                    }
                 }
             }
         }
@@ -61,8 +82,6 @@ class RegisterActivity : AppCompatActivity() {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
-
-        databaseHelper = DatabaseHelper(this)
     }
 
     private fun registerDatabase(firebaseUid: String, email: String, displayName: String) {
