@@ -2,6 +2,7 @@ package com.milan.smartcafe
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
@@ -143,6 +144,7 @@ class DatabaseHelper(private val context: Context):
         onCreate(db)
     }
 
+    // Insert Queries
     fun insertUser(
         firebaseUid: String,
         email: String,
@@ -158,11 +160,12 @@ class DatabaseHelper(private val context: Context):
         return db.insert(TABLE_USERS, null, values)
     }
 
-    fun insertMenuItem(name: String,
-                       description: String,
-                       price: Double,
-                       category: String,
-                       availability: Int
+    fun insertMenuItem(
+        name: String,
+        description: String,
+        price: Double,
+        category: String,
+        availability: Int
     ): Long {
         val values = ContentValues().apply {
             put(COLUMN_ITEM_NAME, name)
@@ -244,6 +247,7 @@ class DatabaseHelper(private val context: Context):
         return db.insert(TABLE_FEEDBACK, null, values)
     }
 
+    // Seeding Query
     fun seedDatabase() {
 
         // Users
@@ -389,5 +393,236 @@ class DatabaseHelper(private val context: Context):
             "Very tasty but slightly expensive.",
             "2026-11-18 15:00:00"
         )
+    }
+
+    // Retrieval Queries
+    fun getMenuItemList(): ArrayList<String> {
+        val menuItems = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_MENU_ITEMS,
+            null,
+            null,
+            null,
+            null,
+            null,
+            COLUMN_ITEM_NAME
+        )
+
+        while (cursor.moveToNext()) {
+            val name = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_ITEM_NAME)
+            )
+
+            val price = cursor.getDouble(
+                cursor.getColumnIndexOrThrow(COLUMN_ITEM_PRICE)
+            )
+
+            menuItems.add("$name - £${"%.2f".format(price)}")
+        }
+
+        cursor.close()
+        return menuItems
+    }
+
+    fun getMenuItemsByCategory(category: String): ArrayList<String> {
+        val menuItems = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_MENU_ITEMS,
+            null,
+            "$COLUMN_ITEM_CATEGORY = ?",
+            arrayOf(category),
+            null,
+            null,
+            COLUMN_ITEM_NAME
+        )
+
+        while (cursor.moveToNext()) {
+            val name = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_ITEM_NAME)
+            )
+
+            val price = cursor.getDouble(
+                cursor.getColumnIndexOrThrow(COLUMN_ITEM_PRICE)
+            )
+
+            menuItems.add(
+                "$name - £${"%.2f".format(price)}"
+            )
+        }
+
+        cursor.close()
+        return menuItems
+    }
+
+    fun getCartItems(userId: Int): ArrayList<String> {
+        val cartItems = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_CART_ITEMS,
+            null,
+            "$COLUMN_CART_USER_ID = ?",
+            arrayOf(userId.toString()),
+            null,
+            null,
+            null
+        )
+
+        while (cursor.moveToNext()) {
+            val menuItemId = cursor.getInt(
+                cursor.getColumnIndexOrThrow(COLUMN_CART_MENU_ITEM_ID)
+            )
+
+            val quantity = cursor.getInt(
+                cursor.getColumnIndexOrThrow(COLUMN_CART_QUANTITY)
+            )
+
+            cartItems.add(
+                "Menu Item ID: $menuItemId x$quantity"
+            )
+        }
+
+        cursor.close()
+        return cartItems
+    }
+
+    fun getUserByFirebaseUid(firebaseUid: String): ArrayList<String> {
+        val users = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_USERS,
+            null,
+            "$COLUMN_FIREBASE_UID = ?",
+            arrayOf(firebaseUid),
+            null,
+            null,
+            null
+        )
+
+        while (cursor.moveToNext()) {
+            val displayName = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_DISPLAY_NAME)
+            )
+
+            val email = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_EMAIL)
+            )
+
+            users.add(
+                "$displayName ($email)"
+            )
+        }
+
+        cursor.close()
+        return users
+    }
+
+    fun getOrderHistory(userId: Int): ArrayList<String> {
+        val orders = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_ORDERS,
+            null,
+            "$COLUMN_ORDER_USER_ID = ?",
+            arrayOf(userId.toString()),
+            null,
+            null,
+            "$COLUMN_ORDER_DATE DESC"
+        )
+
+        while (cursor.moveToNext()) {
+            val orderId = cursor.getInt(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_ID)
+            )
+
+            val status = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_STATUS)
+            )
+
+            val total = cursor.getDouble(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_TOTAL_PRICE)
+            )
+
+            orders.add(
+                "Order #$orderId - $status - £${"%.2f".format(total)}"
+            )
+        }
+
+        cursor.close()
+        return orders
+    }
+
+    fun getOrder(orderId: Int): ArrayList<String> {
+        val order = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_ORDERS,
+            null,
+            "$COLUMN_ORDER_ID = ?",
+            arrayOf(orderId.toString()),
+            null,
+            null,
+            null
+        )
+
+        while (cursor.moveToNext()) {
+            val status = cursor.getString(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_STATUS)
+            )
+
+            val total = cursor.getDouble(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_TOTAL_PRICE)
+            )
+
+            order.add(
+                "Status: $status - £${"%.2f".format(total)}"
+            )
+        }
+
+        cursor.close()
+        return order
+    }
+
+    fun getOrderItems(orderId: Int): ArrayList<String> {
+        val orderItems = ArrayList<String>()
+        val db = readableDatabase
+
+        val cursor = db.query(
+            TABLE_ORDER_ITEMS,
+            null,
+            "$COLUMN_ORDER_ITEM_ORDER_ID = ?",
+            arrayOf(orderId.toString()),
+            null,
+            null,
+            null
+        )
+
+        while (cursor.moveToNext()) {
+            val menuItemId = cursor.getInt(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_ITEM_MENU_ITEM_ID)
+            )
+
+            val quantity = cursor.getInt(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_ITEM_QUANTITY)
+            )
+
+            val price = cursor.getDouble(
+                cursor.getColumnIndexOrThrow(COLUMN_ORDER_ITEM_PRICE)
+            )
+
+            orderItems.add(
+                "Item $menuItemId x$quantity - £${"%.2f".format(price)}"
+            )
+        }
+
+        cursor.close()
+        return orderItems
     }
 }

@@ -8,6 +8,26 @@
     tools:context=".MenuViewActivity">
 
     <Button
+        android:id="@+id/goToCartButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="34dp"
+        android:text="Go to cart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuListView" />
+
+    <Button
+        android:id="@+id/addToCartButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="74dp"
+        android:layout_marginTop="24dp"
+        android:text="Add to cart"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuListView" />
+
+    <Button
         android:id="@+id/menuCoffeeButton"
         android:layout_width="124dp"
         android:layout_height="48dp"
@@ -73,11 +93,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/productList"
-        android:layout_width="411dp"
-        android:layout_height="393dp"
-        android:layout_marginBottom="96dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    <ListView
+        android:id="@+id/menuListView"
+        android:layout_width="338dp"
+        android:layout_height="328dp"
+        android:layout_marginStart="39dp"
+        android:layout_marginTop="17dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/menuBackToSignInButton" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
