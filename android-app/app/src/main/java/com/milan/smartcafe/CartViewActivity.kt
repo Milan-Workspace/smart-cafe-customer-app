@@ -44,12 +44,6 @@ class CartViewActivity : AppCompatActivity() {
         cartListView.adapter = adapter
 
         placeOrderButton.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Place order clicked",
-                Toast.LENGTH_SHORT
-            ).show()
-
             val result = databaseHelper.insertOrder(
                 1,                    // temporary userId
                 "2026-11-23 12:00:00",
