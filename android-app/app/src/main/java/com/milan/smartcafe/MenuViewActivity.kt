@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
 import com.milan.smartcafe.databinding.ActivityMenuViewBinding
 
 class MenuViewActivity : AppCompatActivity() {
@@ -27,6 +28,9 @@ class MenuViewActivity : AppCompatActivity() {
 
         databaseHelper = DatabaseHelper(this)
 
+        // Populates the Menu Items if The Table is Empty
+        databaseHelper.seedMenuItemsIfEmpty()
+
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
@@ -34,16 +38,6 @@ class MenuViewActivity : AppCompatActivity() {
         )
 
         binding.menuListView.adapter = adapter
-
-        binding.menuCoffeeButton.setOnClickListener {
-            databaseHelper.seedDatabase()
-
-            Toast.makeText(
-                this,
-                "Coffee menu selected",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
 
         binding.menuBackToSignInButton.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)

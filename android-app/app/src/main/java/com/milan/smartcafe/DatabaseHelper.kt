@@ -247,153 +247,224 @@ class DatabaseHelper(private val context: Context):
         return db.insert(TABLE_FEEDBACK, null, values)
     }
 
-    // Seeding Query
-    fun seedDatabase() {
-
-        // Users
-        insertUser(
-            "UID001",
-            "milan@test.com",
-            "Milan"
+    // Seeding Menu Only
+    fun seedMenuItemsIfEmpty() {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT COUNT(*) FROM $TABLE_MENU_ITEMS",
+            null
         )
 
-        insertUser(
-            "UID002",
-            "alex@test.com",
-            "Alex"
-        )
+        cursor.moveToFirst()
+        val count = cursor.getInt(0)
+        cursor.close()
 
-        // Menu Items
-        insertMenuItem(
+        if (count == 0) {
+            insertMenuItem(
             "Latte",
             "Espresso with steamed milk",
             3.50,
             "Coffee",
             1
-        )
+            )
 
-        insertMenuItem(
-            "Americano",
-            "Double espresso with hot water",
-            2.90,
-            "Coffee",
-            1
-        )
+            insertMenuItem(
+                "Americano",
+                "Double espresso with hot water",
+                2.90,
+                "Coffee",
+                1
+            )
 
-        insertMenuItem(
-            "Cappuccino",
-            "Espresso topped with milk foam",
-            3.40,
-            "Coffee",
-            1
-        )
+            insertMenuItem(
+                "Cappuccino",
+                "Espresso topped with milk foam",
+                3.40,
+                "Coffee",
+                1
+            )
 
-        insertMenuItem(
-            "English Breakfast Tea",
-            "Traditional black tea",
-            2.50,
-            "Tea",
-            1
-        )
+            insertMenuItem(
+                "English Breakfast Tea",
+                "Traditional black tea",
+                2.50,
+                "Tea",
+                1
+            )
 
-        insertMenuItem(
-            "Green Tea",
-            "Light and refreshing tea",
-            2.75,
-            "Tea",
-            1
-        )
+            insertMenuItem(
+                "Green Tea",
+                "Light and refreshing tea",
+                2.75,
+                "Tea",
+                1
+            )
 
-        insertMenuItem(
-            "Blueberry Muffin",
-            "Freshly baked blueberry muffin",
-            2.20,
-            "Pastries",
-            1
-        )
+            insertMenuItem(
+                "Blueberry Muffin",
+                "Freshly baked blueberry muffin",
+                2.20,
+                "Pastries",
+                1
+            )
 
-        insertMenuItem(
-            "Chocolate Cake",
-            "Rich chocolate sponge cake",
-            3.00,
-            "Pastries",
-            1
-        )
-
-        // Cart Items
-        insertCartItem(
-            1,
-            1,
-            2
-        )
-
-        insertCartItem(
-            1,
-            6,
-            1
-        )
-
-        // Orders
-        insertOrder(
-            1,
-            "2026-11-18 12:30:00",
-            "Completed",
-            9.20
-        )
-
-        insertOrder(
-            2,
-            "2026-11-18 14:15:00",
-            "Preparing",
-            6.30
-        )
-
-        // Order Items
-        insertOrderItem(
-            1,
-            1,
-            2,
-            3.50
-        )
-
-        insertOrderItem(
-            1,
-            6,
-            1,
-            2.20
-        )
-
-        insertOrderItem(
-            2,
-            2,
-            1,
-            2.90
-        )
-
-        insertOrderItem(
-            2,
-            7,
-            1,
-            3.40
-        )
-
-        // Feedback
-        insertFeedback(
-            1,
-            1,
-            5,
-            "Excellent coffee and fast service.",
-            "2026-11-18 13:00:00"
-        )
-
-        insertFeedback(
-            2,
-            2,
-            4,
-            "Very tasty but slightly expensive.",
-            "2026-11-18 15:00:00"
-        )
+            insertMenuItem(
+                "Chocolate Cake",
+                "Rich chocolate sponge cake",
+                3.00,
+                "Pastries",
+                1
+            )
+        }
     }
+
+    // Seeding Query (Testing All Tables)
+//    fun seedDatabase() {
+//
+//        // Users
+//        insertUser(
+//            "UID001",
+//            "milan@test.com",
+//            "Milan"
+//        )
+//
+//        insertUser(
+//            "UID002",
+//            "alex@test.com",
+//            "Alex"
+//        )
+//
+//        // Menu Items
+//        insertMenuItem(
+//            "Latte",
+//            "Espresso with steamed milk",
+//            3.50,
+//            "Coffee",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "Americano",
+//            "Double espresso with hot water",
+//            2.90,
+//            "Coffee",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "Cappuccino",
+//            "Espresso topped with milk foam",
+//            3.40,
+//            "Coffee",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "English Breakfast Tea",
+//            "Traditional black tea",
+//            2.50,
+//            "Tea",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "Green Tea",
+//            "Light and refreshing tea",
+//            2.75,
+//            "Tea",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "Blueberry Muffin",
+//            "Freshly baked blueberry muffin",
+//            2.20,
+//            "Pastries",
+//            1
+//        )
+//
+//        insertMenuItem(
+//            "Chocolate Cake",
+//            "Rich chocolate sponge cake",
+//            3.00,
+//            "Pastries",
+//            1
+//        )
+//
+//        // Cart Items
+//        insertCartItem(
+//            1,
+//            1,
+//            2
+//        )
+//
+//        insertCartItem(
+//            1,
+//            6,
+//            1
+//        )
+//
+//        // Orders
+//        insertOrder(
+//            1,
+//            "2026-11-18 12:30:00",
+//            "Completed",
+//            9.20
+//        )
+//
+//        insertOrder(
+//            2,
+//            "2026-11-18 14:15:00",
+//            "Preparing",
+//            6.30
+//        )
+//
+//        // Order Items
+//        insertOrderItem(
+//            1,
+//            1,
+//            2,
+//            3.50
+//        )
+//
+//        insertOrderItem(
+//            1,
+//            6,
+//            1,
+//            2.20
+//        )
+//
+//        insertOrderItem(
+//            2,
+//            2,
+//            1,
+//            2.90
+//        )
+//
+//        insertOrderItem(
+//            2,
+//            7,
+//            1,
+//            3.40
+//        )
+//
+//        // Feedback
+//        insertFeedback(
+//            1,
+//            1,
+//            5,
+//            "Excellent coffee and fast service.",
+//            "2026-11-18 13:00:00"
+//        )
+//
+//        insertFeedback(
+//            2,
+//            2,
+//            4,
+//            "Very tasty but slightly expensive.",
+//            "2026-11-18 15:00:00"
+//        )
+//    }
 
     // Retrieval Queries
     fun getMenuItemList(): ArrayList<String> {
